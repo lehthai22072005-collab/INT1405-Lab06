@@ -1,0 +1,12 @@
+[LAB06] RULES NR=1, NW=5 · Hợp lệ: True
+[LAB06] WRITE WRITE profile · 5/5 phiếu · v1 · S1, S2, S3, S4, S5
+[LAB06] STATUS Giả lập offline S5
+[LAB06] REJECT WRITE bị từ chối · 4/5 phiếu.
+[LAB06] READ READ profile · 1/1 phiếu · v1 · S1
+[LAB06] RULES NR=3, NW=3 · Hợp lệ: True
+[LAB06] WRITE WRITE profile · 3/3 phiếu · v1 · S1, S2, S3
+[LAB06] STATUS Giả lập offline S1, S2
+[LAB06] WRITE WRITE profile · 3/3 phiếu · v2 · S3, S4, S5
+[LAB06] READ READ profile · 3/3 phiếu · v2 · S3, S4, S5
+[LAB06] RULES NR=2, NW=2 · Hợp lệ: False
+[LAB06] REJECT Cấu hình không hợp lệ. Hãy kiểm tra cả hai quy tắc chồng lấn.

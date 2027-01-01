@@ -1,0 +1,264 @@
+{
+  "read_heavy": {
+    "initial_write": {
+      "accepted": true,
+      "message": "WRITE profile · 5/5 phiếu · v1",
+      "record": {
+        "value": "Alice",
+        "version_number": 1
+      },
+      "required": 5,
+      "votes": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ]
+    },
+    "message": "NR=1, NW=5 · Còn 4/5 replica",
+    "quorum": {
+      "N": 5,
+      "NR": 1,
+      "NW": 5,
+      "read_write_overlap": true,
+      "valid": true,
+      "write_write_overlap": true
+    },
+    "read_after_failure": {
+      "accepted": true,
+      "message": "READ profile · 1/1 phiếu · v1",
+      "record": {
+        "value": "Alice",
+        "version_number": 1
+      },
+      "required": 1,
+      "votes": [
+        "S1"
+      ]
+    },
+    "write_after_failure": {
+      "accepted": false,
+      "message": "WRITE bị từ chối · 4/5 phiếu.",
+      "online": 4,
+      "required": 5
+    }
+  },
+  "balanced": {
+    "ok": true,
+    "result": {
+      "initial_write": {
+        "accepted": true,
+        "message": "WRITE profile · 3/3 phiếu · v1",
+        "record": {
+          "value": "Alice",
+          "version_number": 1
+        },
+        "required": 3,
+        "votes": [
+          "S1",
+          "S2",
+          "S3"
+        ]
+      },
+      "message": "NR=3, NW=3 · Còn 3/5 replica",
+      "quorum": {
+        "N": 5,
+        "NR": 3,
+        "NW": 3,
+        "read_write_overlap": true,
+        "valid": true,
+        "write_write_overlap": true
+      },
+      "read_after_failure": {
+        "accepted": true,
+        "message": "READ profile · 3/3 phiếu · v2",
+        "record": {
+          "value": "Bob",
+          "version_number": 2
+        },
+        "required": 3,
+        "votes": [
+          "S3",
+          "S4",
+          "S5"
+        ]
+      },
+      "write_after_failure": {
+        "accepted": true,
+        "message": "WRITE profile · 3/3 phiếu · v2",
+        "record": {
+          "value": "Bob",
+          "version_number": 2
+        },
+        "required": 3,
+        "votes": [
+          "S3",
+          "S4",
+          "S5"
+        ]
+      }
+    },
+    "state": {
+      "events": [
+        {
+          "actor": "PROXY",
+          "at": 1798653959.9199886,
+          "kind": "RULES",
+          "message": "NR=3, NW=3 · Hợp lệ: True"
+        },
+        {
+          "actor": "PROXY",
+          "at": 1798653959.9201236,
+          "kind": "WRITE",
+          "message": "WRITE profile · 3/3 phiếu · v1 · S1, S2, S3"
+        },
+        {
+          "actor": "PROXY",
+          "at": 1798653959.920143,
+          "kind": "STATUS",
+          "message": "Giả lập offline S1, S2"
+        },
+        {
+          "actor": "PROXY",
+          "at": 1798653959.920155,
+          "kind": "WRITE",
+          "message": "WRITE profile · 3/3 phiếu · v2 · S3, S4, S5"
+        },
+        {
+          "actor": "PROXY",
+          "at": 1798653959.9201784,
+          "kind": "READ",
+          "message": "READ profile · 3/3 phiếu · v2 · S3, S4, S5"
+        }
+      ],
+      "links": [],
+      "nodes": [
+        {
+          "detail": {
+            "records": {
+              "profile": {
+                "value": "Alice",
+                "version_number": 1
+              }
+            }
+          },
+          "id": "S1",
+          "online": false
+        },
+        {
+          "detail": {
+            "records": {
+              "profile": {
+                "value": "Alice",
+                "version_number": 1
+              }
+            }
+          },
+          "id": "S2",
+          "online": false
+        },
+        {
+          "detail": {
+            "records": {
+              "profile": {
+                "value": "Bob",
+                "version_number": 2
+              }
+            }
+          },
+          "id": "S3",
+          "online": true
+        },
+        {
+          "detail": {
+            "records": {
+              "profile": {
+                "value": "Bob",
+                "version_number": 2
+              }
+            }
+          },
+          "id": "S4",
+          "online": true
+        },
+        {
+          "detail": {
+            "records": {
+              "profile": {
+                "value": "Bob",
+                "version_number": 2
+              }
+            }
+          },
+          "id": "S5",
+          "online": true
+        }
+      ],
+      "result": {
+        "initial_write": {
+          "accepted": true,
+          "message": "WRITE profile · 3/3 phiếu · v1",
+          "record": {
+            "value": "Alice",
+            "version_number": 1
+          },
+          "required": 3,
+          "votes": [
+            "S1",
+            "S2",
+            "S3"
+          ]
+        },
+        "message": "NR=3, NW=3 · Còn 3/5 replica",
+        "quorum": {
+          "N": 5,
+          "NR": 3,
+          "NW": 3,
+          "read_write_overlap": true,
+          "valid": true,
+          "write_write_overlap": true
+        },
+        "read_after_failure": {
+          "accepted": true,
+          "message": "READ profile · 3/3 phiếu · v2",
+          "record": {
+            "value": "Bob",
+            "version_number": 2
+          },
+          "required": 3,
+          "votes": [
+            "S3",
+            "S4",
+            "S5"
+          ]
+        },
+        "write_after_failure": {
+          "accepted": true,
+          "message": "WRITE profile · 3/3 phiếu · v2",
+          "record": {
+            "value": "Bob",
+            "version_number": 2
+          },
+          "required": 3,
+          "votes": [
+            "S3",
+            "S4",
+            "S5"
+          ]
+        }
+      }
+    }
+  },
+  "invalid": {
+    "message": "Cấu hình không hợp lệ. Hãy kiểm tra cả hai quy tắc chồng lấn.",
+    "quorum": {
+      "N": 5,
+      "NR": 2,
+      "NW": 2,
+      "read_write_overlap": false,
+      "valid": false,
+      "write_write_overlap": false
+    }
+  }
+}
